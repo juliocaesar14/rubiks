@@ -139,7 +139,7 @@ int main() {
     for (auto move: shuffleMoves) cout << cube.getMove(move) << " ";
     cout << "\n";
 
-    string fileName = R"(C:\Users\ajiit\Desktop\Future\Real Projects\Rubik-s-Cube-Solver\cornerDepth5.txt)";
+    string fileName = R"(C:\Users\GAIUS K BIJU\Rubik-s-Cube-Solver\cornerDepth5.txt)";
 
     IDAstarSolver<RubiksCubeBitboard, HashBitboard> idaStarSolver(cube, fileName);
     auto moves = idaStarSolver.solve();

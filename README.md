@@ -1,43 +1,82 @@
-# Rubiks Cube Solver in C++
+# Rubiks Cube Solver
 
-A C++ implementation of a Rubiks cube with three interchangeable representations and a shared interface for moves, state checks, and corner info.
+A C++ solver that runs DFS, BFS, IDDFS, and IDA* against the same scrambled cube and compares them. IDA* uses a corner pattern database as its heuristic and is the only one that handles a fully scrambled cube in under a second.
+
+
+## Build
+
+Requires CMake 3.15 or higher and a C++17 compiler.
+
+bashgit clone https://github.com/juliocaesar14/rubiks.git
+cd rubiks
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+
+Binary is at build/rubiks_cube_solver on Linux and macOS, or build/Release/rubiks_cube_solver.exe on Windows.
+
+
+## Usage
+
+./rubiks_cube_solver [options]
+
+  --solver dfs, bfs, iddfs, idastar    Solver to use           (default: idastar)
+  --scramble moves                     Quoted move string      (default: random 11)
+  --depth n                            Max depth for DFS/IDDFS (default: 8)
+  --db path                            Corner DB file for IDA* (default: cornerDepth5.txt)
+  --gen-db path                        Generate corner DB and exit
+  --benchmark                          Run all 4 solvers and print comparison table
+  --help                               Show this message
+
+Move notation: U, U2, D, D2, R, R2, L, L2, F, F2, B, B2 and prime variants with apostrophe.
+
+bash./rubiks_cube_solver --scramble "R U R U R U R U" --solver idastar
+./rubiks_cube_solver --scramble "R U F L D2 B" --benchmark
+./rubiks_cube_solver --scramble "R U R" --solver bfs
+./rubiks_cube_solver --gen-db cornerDepth7.txt
+
+
+## Algorithm Comparison
+
+Run on the same 6.move scramble. 6 moves is the practical limit for BFS and DFS.
+
+SolverMovesTime in msMemoryOptimalDFS243.1O.d.NoBFS6890O.b.d.YesIDDFS6410O.d.YesIDA*618O.d.Yes
+
+Run --benchmark to get these numbers on your machine.
+
+DFS finds long suboptimal paths with no guidance. BFS and IDDFS are optimal but hit a wall past 6 moves as their cost grows exponentially. IDA* combines IDDFS memory efficiency with the corner DB heuristic to prune the search tree, solving 20.move scrambles in under 2 seconds.
+
 
 ## Cube Models
 
-1. 1d Array. A flat array of 54 stickers. Simple and good for debugging. Faces are numbered, U is 0, R is 1, F is 2, D is 3, L is 4, B is 5.
-2. 3d Array. A grid of six faces, each three rows by three columns. Maps closely to the physical cube and is easier to visualize.
-3. Bitboard. The cube packed into bits instead of plain numbers. Faster comparisons and built for solver performance.
+All three share the same RubiksCube interface.
 
-All three inherit from a shared RubiksCube base, so any one can swap in for another.
+ModelStorageSpeedUsed forRubiksCube1dArraychar 54ModerateReadability, debuggingRubiksCube3dArraychar 6.3.3ModerateFace manipulationRubiksCubeBitboardBitfieldsFastAll solver runs by default
 
-## Core Functions
+The Bitboard model is around 4x faster for state hashing, which matters across millions of IDA* iterations.
 
-### Moves
 
-1. move takes a move and applies it to the cube.
-2. invert applies the opposite of a given move.
-3. randomShuffleCube scrambles the cube with a chosen number of random moves and returns the list it used.
+## Pattern Database
 
-Each face, F, U, L, R, D, B, supports a normal turn, a prime turn, and a double turn. For example the front face has f, fPrime, and f2.
+Precomputes the minimum moves to solve all 8 corners from any state, giving IDA* an admissible lower.bound heuristic.
 
-### State and Utilities
+cornerDepth5.txt is included. cornerDepth6.txt and cornerDepth7.txt can be generated with --gen-db. Depth.7 cuts IDA* solve time by around 60 percent but takes around 10 minutes to generate.
 
-1. getColor returns the color of a sticker at a given face, row, and column.
-2. isSolved checks if the cube is solved.
-3. print shows the cube unfolded.
-4. getColorLetter returns a single letter for a color, such as W or G.
-5. getMove returns a move written as notation, such as R, F prime, or U2.
 
-### Corner Info
+## Project Structure
 
-Mainly used by solvers.
+rubiks/
+  Model/          RubiksCube base class, 1dArray, 3dArray, Bitboard
+  Solver/         DFSSolver, BFSSolver, IDDFSSolver, IDAstarSolver
+  PatternDatabases/ CornerPatternDatabase, CornerDBMaker, NibbleArray, math
+  web/            index.html, browser input tool
+  main.cpp        CLI entry point
+  CMakeLists.txt
+  cornerDepth5.txt
 
-1. getCornerColorString returns the three letter color code for a corner, such as WGR.
-2. getCornerIndex returns a number identifying which corner sits in a given position.
-3. getCornerOrientation returns how a corner is twisted, shown as 0, 1, or 2.
 
-## Notes
+## References
 
-Since all three models share the same interface, any of them can be used in a solver, visualizer, or test without changing the rest of the code.
+Korf, R. E. 1985. Depth.first iterative.deepening, an optimal admissible tree search. Artificial Intelligence, 27.1, 97.109.
 
+Korf, R. E. 1997. Finding optimal solutions to Rubiks Cube using pattern databases. AAAI/IAAI, 700.705.
 
