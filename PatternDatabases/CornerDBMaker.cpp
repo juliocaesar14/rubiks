@@ -16,7 +16,7 @@ bool CornerDBMaker::bfsAndStore() {
     cornerDB.setNumMoves(cube, 0);
 
     int curr_depth = 0;
-    const int maxDepth = 6; // You can also set this dynamically
+    const int maxDepth = 7;
 
     while (!q.empty()) {
         int n = q.size();
@@ -48,3 +48,4 @@ bool CornerDBMaker::bfsAndStore() {
 
     return true;
 }
+

@@ -1,3 +1,0 @@
-C:/Users/GAIUS K BIJU/rubiks/build/CMakeFiles/rubiks_cube_solver.dir
-C:/Users/GAIUS K BIJU/rubiks/build/CMakeFiles/ALL_BUILD.dir
-C:/Users/GAIUS K BIJU/rubiks/build/CMakeFiles/ZERO_CHECK.dir
