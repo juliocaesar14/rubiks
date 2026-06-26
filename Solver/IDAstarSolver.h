@@ -1,7 +1,26 @@
 #ifndef RUBIKS_CUBE_SOLVER_IDASTARSOLVER_H
 #define RUBIKS_CUBE_SOLVER_IDASTARSOLVER_H
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <array>
+#include <unordered_map>
+#include <unordered_set>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <cstring>
+#include <cmath>
+#include <queue>
+#include <stack>
+#include <bitset>
+#include <fstream>
+#include <sstream>
+#include <chrono>
+#include <random>
+#include <functional>
+#include <tuple>
+#include <climits>
 #include "../Model/RubiksCube.h"
 #include "../PatternDatabases/CornerPatternDatabase.h"
 
@@ -117,3 +136,4 @@ public:
 };
 
 #endif // RUBIKS_CUBE_SOLVER_IDASTARSOLVER_H
+

@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Users\ajiit\Desktop\Future\Real Projects\Rubik-s-Cube-Solver-1\build\CMakeFiles\e2f52b24d39d7404f2bac8d239a66187\generate.stamp.rule">
+    <CustomBuild Include="C:\Users\GAIUS K BIJU\rubiks\build\CMakeFiles\f69abce62d39a6c722db7ed9b3090091\generate.stamp.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{1978DDAD-3D07-3419-8808-172529DE94F0}</UniqueIdentifier>
+      <UniqueIdentifier>{5BD990A7-BD3F-3084-A7BC-8216D59E5CFB}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

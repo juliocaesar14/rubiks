@@ -1,4 +1,23 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <array>
+#include <unordered_map>
+#include <unordered_set>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <cstring>
+#include <cmath>
+#include <queue>
+#include <stack>
+#include <bitset>
+#include <fstream>
+#include <sstream>
+#include <chrono>
+#include <random>
+#include <functional>
+#include <tuple>
+#include <climits>
 using namespace std;
 #include "Model/RubiksCube.cpp"
 #include "Model/RubiksCube1dArray.cpp"
@@ -54,7 +73,7 @@ int main() {
     // RubiksCubeBitboard dfsCube;
 
     // dfsCube.print();
-    // std::vector<RubiksCube::MOVE> shuffleMoves = dfsCube.randomShuffleCube(5);
+    // std::vector<RubiksCube::MOVE> shuffleMoves = dfsCube.randomShuffleCube(11);
     
     // std::cout << "Random Shuffle Moves: ";
     // for (auto move : shuffleMoves) {
@@ -79,7 +98,7 @@ int main() {
     // RubiksCubeBitboard bfsCube;
 
     // bfsCube.print();
-    // std::vector<RubiksCube::MOVE> shuffleMoves = bfsCube.randomShuffleCube(5);
+    // std::vector<RubiksCube::MOVE> shuffleMoves = bfsCube.randomShuffleCube(11);
     
     // std::cout << "Random Shuffle Moves: ";
     // for (auto move : shuffleMoves) {
@@ -139,7 +158,7 @@ int main() {
     for (auto move: shuffleMoves) cout << cube.getMove(move) << " ";
     cout << "\n";
 
-    string fileName = R"(C:\Users\ajiit\Desktop\Future\Real Projects\Rubik-s-Cube-Solver\cornerDepth5.txt)";
+    string fileName = "cornerDepth7.txt";
 
     IDAstarSolver<RubiksCubeBitboard, HashBitboard> idaStarSolver(cube, fileName);
     auto moves = idaStarSolver.solve();
@@ -150,3 +169,7 @@ int main() {
 
 
 }
+
+
+
+
