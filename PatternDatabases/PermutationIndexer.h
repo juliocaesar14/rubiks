@@ -1,26 +1,6 @@
 #ifndef RUBIKS_CUBE_SOLVER_PERMUTATIONINDEXER_H
 #define RUBIKS_CUBE_SOLVER_PERMUTATIONINDEXER_H
-#include <iostream>
-#include <vector>
-#include <array>
-#include <unordered_map>
-#include <unordered_set>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <cstring>
-#include <cmath>
-#include <cassert>
-#include <queue>
-#include <stack>
-#include <bitset>
-#include <fstream>
-#include <sstream>
-#include <chrono>
-#include <random>
-#include <functional>
-#include <tuple>
-#include <climits>
+#include "bits/stdc++.h"
 #include "math.h"
 using namespace std;
 

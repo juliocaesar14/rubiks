@@ -1,26 +1,7 @@
 #ifndef RUBIKS_CUBE_SOLVER_NIBBLEARRAY_H
 #define RUBIKS_CUBE_SOLVER_NIBBLEARRAY_H
 
-#include <iostream>
-#include <vector>
-#include <array>
-#include <unordered_map>
-#include <unordered_set>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <cstring>
-#include <cmath>
-#include <queue>
-#include <stack>
-#include <bitset>
-#include <fstream>
-#include <sstream>
-#include <chrono>
-#include <random>
-#include <functional>
-#include <tuple>
-#include <climits>
+#include <bits/stdc++.h>
 
 using namespace std;
 

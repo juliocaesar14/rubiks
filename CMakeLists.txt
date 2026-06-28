@@ -1,10 +1,22 @@
-cmake_minimum_required(VERSION 3.10)
-project(rubiks_cube_solver)
-set(CMAKE_CXX_STANDARD 17)
-
-add_executable(rubiks_cube_solver
+set(SOURCES
     main.cpp
+
+    # Model
+    Model/RubiksCube.cpp
+    Model/RubiksCube1dArray.cpp
+    Model/RubiksCube3dArray.cpp
+    Model/RubiksCubeBitboard.cpp
+
+    # Solver
+    Solver/DFSSolver.cpp
+    Solver/BFSSolver.cpp
+    Solver/IDDFSSolver.cpp
+    Solver/IDAstarSolver.cpp
+
+    # Pattern Databases
+    PatternDatabases/NibbleArray.cpp
+    PatternDatabases/PatternDatabase.cpp
+    PatternDatabases/CornerPatternDatabase.cpp
+    PatternDatabases/CornerDBMaker.cpp
+    PatternDatabases/math.cpp
 )
-
-target_include_directories(rubiks_cube_solver PRIVATE .)
-

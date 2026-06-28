@@ -10,34 +10,77 @@ class IDAstarSolver {
 private:
     CornerPatternDatabase cornerDB;
     std::vector<RubiksCube::MOVE> moves;
+    std::unordered_map<T, RubiksCube::MOVE, H> move_done;
+    std::unordered_map<T, bool, H> visited;
 
-    int search(T& cube, int depth, int bound, int lastMove) {
-        int h = cornerDB.getNumMoves(cube);
-        int f = depth + h;
+    struct Node {
+        T cube;
+        int depth;
+        int estimate;
 
-        if (f > bound) return f;
-        if (cube.isSolved()) return -1;
+        Node(T _cube, int _depth, int _estimate)
+            : cube(_cube), depth(_depth), estimate(_estimate) {}
+    };
 
-        int minimum = INT_MAX;
+    struct CompareCube {
+        bool operator()(const std::pair<Node, int>& p1, const std::pair<Node, int>& p2) const {
+            auto& n1 = p1.first;
+            auto& n2 = p2.first;
+            int f1 = n1.depth + n1.estimate;
+            int f2 = n2.depth + n2.estimate;
+            return (f1 == f2) ? (n1.estimate > n2.estimate) : (f1 > f2);
+        }
+    };
 
-        for (int i = 0; i < 18; i++) {
-            if (lastMove != -1 && i / 3 == lastMove / 3) continue;
-            if (lastMove != -1 && i / 3 == (lastMove / 3) ^ 3 && i / 3 > lastMove / 3) continue;
+    void resetStructure() {
+        moves.clear();
+        move_done.clear();
+        visited.clear();
+    }
 
-            RubiksCube::MOVE move = static_cast<RubiksCube::MOVE>(i);
-            cube.move(move);
-            moves.push_back(move);
+    // Returns {solved cube, bound} if solved
+    // Returns {rubiksCube, next_bound} if not solved
+    std::pair<T, int> IDAstar(int bound) {
+        std::priority_queue<std::pair<Node, int>, std::vector<std::pair<Node, int>>, CompareCube> pq;
 
-            int result = search(cube, depth + 1, bound, i);
+        Node start(rubiksCube, 0, cornerDB.getNumMoves(rubiksCube));
+        pq.push({start, 0});
 
-            if (result == -1) return -1;
-            if (result < minimum) minimum = result;
+        int next_bound = INT_MAX;
 
-            moves.pop_back();
-            cube.invert(move);
+        while (!pq.empty()) {
+            auto topPair = pq.top();
+            auto node = topPair.first;
+            auto moveIdx = topPair.second;
+
+            pq.pop();
+
+            if (visited[node.cube]) continue;
+            visited[node.cube] = true;
+            move_done[node.cube] = static_cast<RubiksCube::MOVE>(moveIdx);
+
+            if (node.cube.isSolved()) return {node.cube, bound};
+
+            int new_depth = node.depth + 1;
+
+            for (int i = 0; i < 18; ++i) {
+                RubiksCube::MOVE move = static_cast<RubiksCube::MOVE>(i);
+                node.cube.move(move);
+
+                if (!visited[node.cube]) {
+                    int estimate = cornerDB.getNumMoves(node.cube);
+                    if (new_depth + estimate > bound) {
+                        next_bound = std::min(next_bound, new_depth + estimate);
+                    } else {
+                        pq.push({Node(node.cube, new_depth, estimate), i});
+                    }
+                }
+
+                node.cube.invert(move); // undo move
+            }
         }
 
-        return minimum;
+        return {rubiksCube, next_bound};
     }
 
 public:
@@ -48,33 +91,29 @@ public:
     }
 
     std::vector<RubiksCube::MOVE> solve() {
-        if (rubiksCube.isSolved()) return {};
+        int bound = 1;
+        auto result = IDAstar(bound);
 
-        T cube = rubiksCube;
-        int bound = max(1, (int)cornerDB.getNumMoves(cube));
-
-        cout << "Initial heuristic bound: " << bound << "\n";
-
-        while (true) {
-            moves.clear();
-            int result = search(cube, 0, bound, -1);
-
-            if (result == -1) {
-                rubiksCube = cube;
-                return moves;
-            }
-
-            if (result == INT_MAX) {
-                cout << "No solution found.\n";
-                return {};
-            }
-
-            cout << "Bound: " << bound << " -> " << result << "\n";
-            bound = result;
+        while (result.second != bound) {
+            resetStructure();
+            bound = result.second;
+            result = IDAstar(bound);
         }
+
+        T solved_cube = result.first;
+        assert(solved_cube.isSolved());
+
+        T current = solved_cube;
+        while (!(current == rubiksCube)) {
+            RubiksCube::MOVE move = move_done[current];
+            moves.push_back(move);
+            current.invert(move);
+        }
+
+        rubiksCube = solved_cube;
+        std::reverse(moves.begin(), moves.end());
+        return moves;
     }
 };
 
-#endif 
-
-
+#endif // RUBIKS_CUBE_SOLVER_IDASTARSOLVER_H

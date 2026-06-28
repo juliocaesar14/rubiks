@@ -1,4 +1,3 @@
-#include <cassert>
 #include "NibbleArray.h"
 using namespace std;
 
